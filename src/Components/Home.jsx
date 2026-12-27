@@ -26,12 +26,12 @@ function Home() {
         <animated.div className="flex mx-auto w-[50%] justify-between mb-8" style={fadeIn}>
           <div className='py-16 w-[65%] pr-4'>
             <div>
-              <h3 className='text-xl font-semibold inline mt-4'>Hello<img className='inline h-[2.75rem] pb-2' src="../images/waving-hand..gif" alt="waving hand"/> </h3>
+              <h3 className='text-xl font-semibold inline mt-4'>Hello <span role="img" aria-label="waving hand">👋</span></h3>
             </div>
             <h1 className='inline text-lg font-semibold'>I am &nbsp; </h1>
             <span className='text-[#E5BA73] font-extrabold text-4xl h-16 mb-8 '>
               <Typewriter
-                words={[" a Backend & AI Engineer", ' a Distributed Systems specialist', ' a GenAI Expert', ' Yuvraj Singh!!!']}
+                words={[' an Applied AI Engineer', ' building Agentic Systems & LLM Evals', ' a Backend & Data Engineer', ' Yuvraj Singh!']}
                 loop={1}
                 cursor
                 cursorStyle='|'
@@ -44,29 +44,29 @@ function Home() {
               based in <b>New Delhi, India</b><IoPinSharp className='text-red-700 inline font-bold' />.
             </p>
             <p className='flex my-2 '>
-              <a href="https://www.linkedin.com/in/yuvraj-singh-2942781a3/" className='inline p-1 text-3xl'><FaLinkedin /></a>
-              <a href="https://github.com/Yuvraj883" className='inline p-1 text-3xl'><FaGithubSquare /> </a>
+              <a href="https://www.linkedin.com/in/yuvraj-singh-2942781a3/" target="_blank" rel="noopener noreferrer" className='inline p-1 text-3xl'><FaLinkedin /></a>
+              <a href="https://github.com/Yuvraj883" target="_blank" rel="noopener noreferrer" className='inline p-1 text-3xl'><FaGithubSquare /> </a>
             </p>
           </div>
           <animated.div style={slideIn}>
-            <img src="../images/Yuvraj13.jpeg" className="h-64 w-64 rounded-full" alt="Yuvraj Singh" />
+            <img src="/images/Yuvraj13.jpeg" className="h-64 w-64 rounded-full object-cover" alt="Yuvraj Singh" />
           </animated.div>
         </animated.div>
       </div>
 
       {/* Mobile view */}
-      <div className='md:hidden flex flex-col jutify-center items-center p-4 m-4'>
+      <div className='md:hidden flex flex-col justify-center items-center p-4 m-4'>
         <animated.div style={slideIn}>
-          <img src="../images/Yuvraj13.jpeg" className="h-64 w-64 rounded-full" alt="Yuvraj Singh" />
+          <img src="/images/Yuvraj13.jpeg" className="h-64 w-64 rounded-full object-cover" alt="Yuvraj Singh" />
         </animated.div>
         <animated.div className='py-8 w-[65%] pr-4' style={fadeIn}>
           <div>
-            <h3 className='text-xl font-semibold inline mt-4'>Hello <img className='inline h-[2.75rem] pb-2' src="../images/waving-hand..gif" alt="waving hand"/> </h3>
+            <h3 className='text-xl font-semibold inline mt-4'>Hello <span role="img" aria-label="waving hand">👋</span></h3>
           </div>
           <h1 className='inline text-lg font-semibold'>I am &nbsp; </h1>
           <span className='text-[#E5BA73] font-extrabold text-3xl h-16 mb-8 '>
             <Typewriter
-              words={[" a Backend & AI Engineer", ' a Distributed Systems specialist', ' a GenAI Expert', ' Yuvraj Singh!!!']}
+              words={[' an Applied AI Engineer', ' building Agentic Systems & LLM Evals', ' a Backend & Data Engineer', ' Yuvraj Singh!']}
               loop={1}
               cursor
               cursorStyle='|'
@@ -79,8 +79,8 @@ function Home() {
             based in <b>New Delhi, India</b><IoPinSharp className='text-red-700 inline font-bold' />.
           </p>
           <p className='flex my-0 '>
-            <a href="https://www.linkedin.com/in/yuvraj-singh-2942781a3/" className='inline p-1 text-3xl'><FaLinkedin /></a>
-            <a href="https://github.com/Yuvraj883" className='inline p-1 text-3xl'><FaGithubSquare /> </a>
+            <a href="https://www.linkedin.com/in/yuvraj-singh-2942781a3/" target="_blank" rel="noopener noreferrer" className='inline p-1 text-3xl'><FaLinkedin /></a>
+            <a href="https://github.com/Yuvraj883" target="_blank" rel="noopener noreferrer" className='inline p-1 text-3xl'><FaGithubSquare /> </a>
           </p>
         </animated.div>
       </div>
