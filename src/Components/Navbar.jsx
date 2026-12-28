@@ -1,91 +1,102 @@
-import { GiCrownOfThorns } from 'react-icons/gi';
-import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-scroll';
-import { useSpring, animated } from 'react-spring';
+import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai';
+
+const RESUME_URL = 'https://drive.google.com/file/d/1xvNq4f3CeqXgyfoXZ_KscJDjOH_O6_7i/view';
+
+const NAV_ITEMS = [
+  { to: 'projects', label: 'Work' },
+  { to: 'experience', label: 'Experience' },
+  { to: 'capabilities', label: 'Capabilities' },
+  { to: 'about', label: 'About' },
+  { to: 'contact', label: 'Contact' },
+];
 
 function Navbar() {
-  const [nav, setNav] = useState(true);
-  const [rotateCounter, setRotateCounter] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const handleSetNav = () => {
-    setNav(!nav);
-  };
-
-
-
-  useEffect(() => {
-    const rotateInterval = setInterval(() => {
-      setRotateCounter((prevCounter) => prevCounter + 1);
-    }, 7000);
-
-    return () => clearInterval(rotateInterval);
-  }, []);
-
-  // const fadeIn = useSpring({
-  //   opacity: nav ? 1 : 0,
-  //   transform: nav ? 'translateY(0)' : 'translateY(-20px)',
-  //   config: { duration: 300 },
-  // });
-
-  const rotateIcon = useSpring({
-    to: { transform: `rotate(${rotateCounter * 360}deg) scale(1.2)` },
-    from: { transform: `rotate(${rotateCounter * 360}deg) scale(1)` },
-    config: { duration: 500 }, // Adjust the duration as needed
-  });
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <>
-      <nav className="md:flex justify-between text-red-950 fixed w-screen hidden drop-blur bg-white z-10">
-        <animated.span style={rotateIcon} className="m-2 p-2 font-extrabold font-serif text-xl text-[#E5BA73]">
-          <GiCrownOfThorns className="inline text-3xl" /> Dev-Yuvi
-        </animated.span>
-        <ul className="flex px-4 font-bold cursor-pointer">
-          <Link smooth={true} duration={300} to="home" className="m-2 p-2">
-            Home
-          </Link>
-          <Link smooth={true} duration={300} to="about" className="m-2 p-2">
-            About Me
-          </Link>
-          <Link smooth={true} duration={300} to="projects" className="m-2 p-2">
-            Projects
-          </Link>
-          <Link smooth={true} duration={300} to="experience" className="m-2 p-2">
-            Experience
-          </Link>
-          <Link smooth={true} duration={300} to="contact" className="m-2 p-2">
-            Contact
-          </Link>
-        </ul>
-      </nav>
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-200">
+      <div className="max-w-6xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+        <Link
+          to="home"
+          smooth={true}
+          duration={350}
+          offset={-64}
+          onClick={closeMenu}
+          className="text-base font-semibold tracking-tight text-[#111827] cursor-pointer hover:text-[#065F46] transition-colors"
+        >
+          Yuvraj Singh
+        </Link>
 
+        <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              smooth={true}
+              duration={350}
+              offset={-64}
+              className="text-sm font-medium text-[#4B5563] hover:text-[#111827] transition-colors cursor-pointer"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium bg-[#065F46] text-white px-4 py-2 rounded-md hover:bg-[#047857] transition-colors"
+          >
+            Open resume
+          </a>
+        </nav>
 
-            {/* Mobile View */}
-            <div className='flex justify-between items-center cursor-pointer  pr-2 md:hidden' onClick={handleSetNav}>
-                {/* <span className="m-2 p-2 font-extrabold font-serif  text-xl text-[#E5BA73]"><GiCrownOfThorns className="inline  text-3xl" /> Dev-Yuvi</span> */}
-                <animated.span style={rotateIcon} className="mt-2 mx-2 p-2 font-extrabold font-serif text-xl text-[#E5BA73]">
-          <GiCrownOfThorns className="inline text-3xl" /> Dev-Yuvi
-        </animated.span>
-                <div>
-                    {
-                        nav ? <AiOutlineMenu size={20} /> : <AiOutlineClose className='top-4 right-2 fixed ' size={20} />
-                    }
-                </div>
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          className="md:hidden p-2 text-[#111827] hover:bg-gray-100 rounded-md"
+        >
+          {menuOpen ? <AiOutlineClose size={22} /> : <AiOutlineMenu size={22} />}
+        </button>
+      </div>
 
-            </div>
-            <div className={!nav ? 'top-0 left-0 w-[60%] h-full fixed bg-black text-white z-10 p-4 ease-in-out duration-500' : 'fixed w-[60%] h-full p-4 top-0 left-[-100%] ease-in-out duration-500'}>
-                <span className="m-2 p-2 font-extrabold font-serif text-xl text-[#E5BA73]"><GiCrownOfThorns className="inline text-3xl" /> Dev-Yuvi</span>
-
-                <ul className="flex flex-col ml-auto px-4 font-bold cursor-pointer">
-                    <Link to="home" smooth={true} duration={300} className="m-2 border-b border-[#ebca95] p-2">Home</Link>
-                    <Link to="about" smooth={true} duration={300}  className="m-2 border-b border-[#ebca95] p-2">About Me</Link>
-                    <Link to="projects" smooth={true} duration={300}  className="m-2 border-b border-[#ebca95] p-2">Projects</Link>
-                    <Link to="experience" smooth={true} duration={300}   className="m-2 border-b border-[#ebca95] p-2">Experience</Link>
-                    <Link to="contact" smooth={true} duration={300}  className="m-2 p-2">Contact</Link>
-                    </ul>  </div>
-
-</>
-
+      {menuOpen && (
+        <nav
+          className="md:hidden bg-white border-t border-gray-200 px-6 py-4"
+          aria-label="Mobile navigation"
+        >
+          <div className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                smooth={true}
+                duration={350}
+                offset={-64}
+                onClick={closeMenu}
+                className="py-2.5 text-sm font-medium text-[#111827] border-b border-gray-100 last:border-b-0 cursor-pointer"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="mt-3 inline-flex justify-center text-sm font-medium bg-[#065F46] text-white px-4 py-2.5 rounded-md hover:bg-[#047857] transition-colors"
+            >
+              Open resume
+            </a>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 }
 
