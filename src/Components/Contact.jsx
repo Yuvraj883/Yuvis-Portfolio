@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
-const RESUME_URL = 'https://drive.google.com/file/d/1xvNq4f3CeqXgyfoXZ_KscJDjOH_O6_7i/view';
+const RESUME_URL = 'https://drive.google.com/file/d/189ubp3Og4N3O8Tm8VyaPHcW2UAjZp4v_/view';
 
 function Contact() {
   const form = useRef();
