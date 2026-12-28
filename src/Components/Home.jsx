@@ -1,93 +1,117 @@
-import React from 'react';
-import { IoPinSharp } from 'react-icons/io5';
-import { FaGithubSquare, FaLinkedin } from 'react-icons/fa';
-import { useSpring, animated } from 'react-spring';
-import { Typewriter } from 'react-simple-typewriter';
-import TechStacks from './TechStacks';
+import { Link } from 'react-scroll';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+
+const RESUME_URL = 'https://drive.google.com/file/d/1xvNq4f3CeqXgyfoXZ_KscJDjOH_O6_7i/view';
+
+const IMPACT_METRICS = [
+  {
+    value: '7×',
+    label: 'Faster ingestion pipeline',
+    detail: 'Migrated Pandas workflows to Polars with 40% lower memory use.',
+  },
+  {
+    value: '4×',
+    label: 'Faster RAG & MCP runtime',
+    detail: 'Reduced turnaround through indexing, async I/O, and multithreading.',
+  },
+  {
+    value: '80%',
+    label: 'Lower AI inference cost',
+    detail: 'Fine-tuned Llama and deployed it on AWS SageMaker.',
+  },
+  {
+    value: '90%',
+    label: 'Lower API latency',
+    detail: 'Cut response time from 1.2s to under 100ms for 1M+ users.',
+  },
+];
 
 function Home() {
-  // Define animations using react-spring
-  const fadeIn = useSpring({
-    opacity: 1,
-    from: { opacity: 0 },
-    config: { duration: 1000 },
-  });
-
-  const slideIn = useSpring({
-    transform: 'translateX(0%)',
-    from: { transform: 'translateX(-100%)' },
-    config: { duration: 1000 },
-  });
-
   return (
-    <>
-      {/* Desktop view */}
-      <div className="h-auto w-auto md:flex flex-col pt-20 hidden">
-        <animated.div className="flex mx-auto w-[50%] justify-between mb-8" style={fadeIn}>
-          <div className='py-16 w-[65%] pr-4'>
-            <div>
-              <h3 className='text-xl font-semibold inline mt-4'>Hello <span role="img" aria-label="waving hand">👋</span></h3>
+    <section className="bg-white border-b border-gray-200">
+      <div className="max-w-6xl mx-auto px-6 lg:px-10 pt-14 pb-16 lg:pt-20 lg:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7">
+            <p className="text-sm font-medium text-[#065F46] mb-4">
+              Data Analytics Associate at ZS &nbsp;|&nbsp; New Delhi / Gurugram
+            </p>
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#111827] max-w-2xl">
+              Applied AI Engineer building production LLM systems and evaluation frameworks.
+            </h1>
+            <p className="mt-6 text-lg leading-relaxed text-[#4B5563] max-w-xl">
+              I turn research methods into reliable, measurable software — spanning agentic workflows, structured LLM evaluation, high-throughput data pipelines, and cloud backend services.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                to="projects"
+                smooth={true}
+                duration={350}
+                offset={-64}
+                className="inline-flex items-center justify-center bg-[#065F46] text-white text-sm font-medium px-5 py-3 rounded-md hover:bg-[#047857] transition-colors cursor-pointer"
+              >
+                View selected work
+              </Link>
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center border border-gray-300 text-[#111827] text-sm font-medium px-5 py-3 rounded-md hover:border-[#111827] hover:bg-gray-50 transition-colors"
+              >
+                Open resume
+              </a>
+              <div className="flex items-center gap-3 ml-1">
+                <a
+                  href="https://www.linkedin.com/in/yuvraj-singh-2942781a3/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Yuvraj Singh on LinkedIn"
+                  className="p-2 text-[#4B5563] hover:text-[#111827] transition-colors"
+                >
+                  <FaLinkedin size={22} />
+                </a>
+                <a
+                  href="https://github.com/Yuvraj883"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Yuvraj Singh on GitHub"
+                  className="p-2 text-[#4B5563] hover:text-[#111827] transition-colors"
+                >
+                  <FaGithub size={22} />
+                </a>
+              </div>
             </div>
-            <h1 className='inline text-lg font-semibold'>I am &nbsp; </h1>
-            <span className='text-[#E5BA73] font-extrabold text-4xl h-16 mb-8 '>
-              <Typewriter
-                words={[' an Applied AI Engineer', ' building Agentic Systems & LLM Evals', ' a Backend & Data Engineer', ' Yuvraj Singh!']}
-                loop={1}
-                cursor
-                cursorStyle='|'
-                typeSpeed={70}
-                deleteSpeed={50}
-                delaySpeed={1000}
+          </div>
+
+          <div className="lg:col-span-5 flex lg:justify-end">
+            <div className="w-full max-w-[340px] lg:max-w-[360px] aspect-square rounded-xl overflow-hidden border border-gray-200 bg-[#F4F6F8]">
+              <img
+                src="/images/Yuvraj13.jpeg"
+                alt="Portrait of Yuvraj Singh"
+                className="w-full h-full object-cover object-top"
               />
-            </span>
-            <p className="py-8 px-2 inline"><br />
-              based in <b>New Delhi, India</b><IoPinSharp className='text-red-700 inline font-bold' />.
-            </p>
-            <p className='flex my-2 '>
-              <a href="https://www.linkedin.com/in/yuvraj-singh-2942781a3/" target="_blank" rel="noopener noreferrer" className='inline p-1 text-3xl'><FaLinkedin /></a>
-              <a href="https://github.com/Yuvraj883" target="_blank" rel="noopener noreferrer" className='inline p-1 text-3xl'><FaGithubSquare /> </a>
-            </p>
+            </div>
           </div>
-          <animated.div style={slideIn}>
-            <img src="/images/Yuvraj13.jpeg" className="h-64 w-64 rounded-full object-cover" alt="Yuvraj Singh" />
-          </animated.div>
-        </animated.div>
-      </div>
+        </div>
 
-      {/* Mobile view */}
-      <div className='md:hidden flex flex-col justify-center items-center p-4 m-4'>
-        <animated.div style={slideIn}>
-          <img src="/images/Yuvraj13.jpeg" className="h-64 w-64 rounded-full object-cover" alt="Yuvraj Singh" />
-        </animated.div>
-        <animated.div className='py-8 w-[65%] pr-4' style={fadeIn}>
-          <div>
-            <h3 className='text-xl font-semibold inline mt-4'>Hello <span role="img" aria-label="waving hand">👋</span></h3>
-          </div>
-          <h1 className='inline text-lg font-semibold'>I am &nbsp; </h1>
-          <span className='text-[#E5BA73] font-extrabold text-3xl h-16 mb-8 '>
-            <Typewriter
-              words={[' an Applied AI Engineer', ' building Agentic Systems & LLM Evals', ' a Backend & Data Engineer', ' Yuvraj Singh!']}
-              loop={1}
-              cursor
-              cursorStyle='|'
-              typeSpeed={70}
-              deleteSpeed={50}
-              delaySpeed={1000}
-            />
-          </span>
-          <p className="pt-8 pb-6 mb-0 mt-4 px-1 inline"><br />
-            based in <b>New Delhi, India</b><IoPinSharp className='text-red-700 inline font-bold' />.
-          </p>
-          <p className='flex my-0 '>
-            <a href="https://www.linkedin.com/in/yuvraj-singh-2942781a3/" target="_blank" rel="noopener noreferrer" className='inline p-1 text-3xl'><FaLinkedin /></a>
-            <a href="https://github.com/Yuvraj883" target="_blank" rel="noopener noreferrer" className='inline p-1 text-3xl'><FaGithubSquare /> </a>
-          </p>
-        </animated.div>
+        <div className="mt-14 lg:mt-20 pt-8 border-t border-gray-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {IMPACT_METRICS.map((metric) => (
+            <div key={metric.label} className="flex flex-col">
+              <span className="text-3xl lg:text-4xl font-semibold tracking-tight text-[#111827] tabular-nums">
+                {metric.value}
+              </span>
+              <span className="mt-1.5 text-sm font-semibold text-[#111827]">
+                {metric.label}
+              </span>
+              <span className="mt-1 text-sm text-[#4B5563] leading-relaxed">
+                {metric.detail}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
-
-      <TechStacks className="md:hidden block" />
-    </>
-  )
+    </section>
+  );
 }
 
 export default Home;
