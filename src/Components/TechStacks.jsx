@@ -1,513 +1,149 @@
 import { useState } from 'react'
 import {
-  FaHtml5,
-  FaReact,
-  FaCss3Alt,
-  // FaAngular,
-  // FaVuejs,
+  FaAws,
+  FaBolt,
+  FaBrain,
+  FaChartBar,
+  FaCheckCircle,
+  FaCogs,
+  FaDatabase,
+  FaDocker,
+  FaGitAlt,
+  FaGithub,
+  FaJava,
+  FaMicrophone,
   FaNodeJs,
+  FaProjectDiagram,
+  FaPython,
+  FaReact,
+  FaSearch,
+  FaSitemap,
+  FaSlidersH,
+  FaTable,
 } from 'react-icons/fa'
 import {
   SiJavascript,
-  SiTailwindcss,
-  SiBootstrap,
   SiMongodb,
-  SiMui,
-  SiFirebase,
   SiNextdotjs,
-  SiRedis
+  SiRedis,
+  SiTailwindcss,
 } from 'react-icons/si'
-import { FaPython, FaJava, FaDocker, FaRobot, FaBolt } from 'react-icons/fa'
 
+const STACK_GROUPS = {
+  ai: {
+    label: 'AI & Data Science',
+    mobileLabel: 'AI & Data',
+    items: [
+      { name: 'Python', bg: 'bg-blue-50', color: 'text-blue-500', Icon: FaPython },
+      { name: 'LLMs & Agents', bg: 'bg-purple-50', color: 'text-purple-600', Icon: FaBrain },
+      { name: 'RAG & MCP', bg: 'bg-indigo-50', color: 'text-indigo-600', Icon: FaSearch },
+      { name: 'LLM Evaluation', bg: 'bg-emerald-50', color: 'text-emerald-600', Icon: FaCheckCircle },
+      { name: 'OpenAI / LangGraph', bg: 'bg-slate-100', color: 'text-slate-700', Icon: FaProjectDiagram },
+      { name: 'Polars & Pandas', bg: 'bg-amber-50', color: 'text-amber-600', Icon: FaChartBar },
+      { name: 'Pydantic & Neo4j', bg: 'bg-rose-50', color: 'text-rose-500', Icon: FaSitemap },
+      { name: 'Fine-Tuning', bg: 'bg-cyan-50', color: 'text-cyan-600', Icon: FaSlidersH },
+      { name: 'Whisper (STT)', bg: 'bg-teal-50', color: 'text-teal-600', Icon: FaMicrophone },
+    ],
+  },
+  backend: {
+    label: 'Backend & Infra',
+    mobileLabel: 'Backend',
+    items: [
+      { name: 'FastAPI', bg: 'bg-emerald-50', color: 'text-emerald-500', Icon: FaBolt },
+      { name: 'Node.js', bg: 'bg-green-50', color: 'text-green-500', Icon: FaNodeJs },
+      { name: 'PostgreSQL', bg: 'bg-sky-50', color: 'text-sky-700', Icon: FaDatabase },
+      { name: 'Redis', bg: 'bg-red-50', color: 'text-red-600', Icon: SiRedis },
+      { name: 'MongoDB', bg: 'bg-green-50', color: 'text-green-600', Icon: SiMongodb },
+      { name: 'Docker', bg: 'bg-blue-50', color: 'text-blue-600', Icon: FaDocker },
+      { name: 'AWS SageMaker', bg: 'bg-orange-50', color: 'text-orange-500', Icon: FaAws },
+      { name: 'CI/CD & Helm', bg: 'bg-slate-100', color: 'text-slate-700', Icon: FaCogs },
+    ],
+  },
+  web: {
+    label: 'Web & Languages',
+    mobileLabel: 'Web & Tools',
+    items: [
+      { name: 'JS / TypeScript', bg: 'bg-yellow-50', color: 'text-yellow-500', Icon: SiJavascript },
+      { name: 'React.js', bg: 'bg-blue-100', color: 'text-blue-500', Icon: FaReact },
+      { name: 'Next.js', bg: 'bg-gray-200', color: 'text-black', Icon: SiNextdotjs },
+      { name: 'Tailwind CSS', bg: 'bg-blue-50', color: 'text-blue-400', Icon: SiTailwindcss },
+      { name: 'Java', bg: 'bg-red-50', color: 'text-red-500', Icon: FaJava },
+      { name: 'SQL', bg: 'bg-indigo-50', color: 'text-indigo-500', Icon: FaTable },
+      { name: 'Git', bg: 'bg-orange-50', color: 'text-orange-600', Icon: FaGitAlt },
+      { name: 'GitHub', bg: 'bg-gray-100', color: 'text-gray-800', Icon: FaGithub },
+    ],
+  },
+}
+
+const TAB_KEYS = ['ai', 'backend', 'web']
 
 function TechStacks() {
-  const [frontEnd, setFrontEnd] = useState(false)
-  const [backEnd, setBackEnd] = useState(true)
-  const [others, setOthers] = useState(false)
-
-  // Re-map categories:
-  // frontEnd -> Frontend & Web
-  // backEnd -> Backend & GenAI
-  // others -> Languages & Tools
-
-
-  // function setFrontEnd(){
-  //     setBackEnd(false);
-  //     setOthers(false);
-  // }
-  // function setBackEnd(){
-  //     setFrontEnd(false);
-  //     setOthers(false);
-  // }
-  // function setOthers(){
-  //     setBackEnd(false);
-  //     setFrontEnd(false);
-  // }
+  const [activeTab, setActiveTab] = useState('ai')
+  const currentGroup = STACK_GROUPS[activeTab]
 
   return (
     <>
-      <div className='md:flex hidden flex-col  w-4/5 m-auto justify-center items-center px-auto'>
-        <h1 className='text-4xl  '>Tech Stacks</h1>
-        <div className='flex justify-center  shadow-lg rounded-md p-2  font-bold text-2xl bg-white m-8'>
-          <button
-            onClick={() => {
-              setBackEnd(false)
-              setOthers(false)
-              setFrontEnd(true)
-            }}
-            className={` ${
-              frontEnd
-                ? 'bg-[#E5BA73] text-white py-2 px-8 rounded-md'
-                : 'hover:bg-[#f1f5f9] py-2 px-8 rounded-md  '
-            }`}
-          >
-            Frontend & Web
-          </button>
-          <button
-            onClick={() => {
-              setFrontEnd(false)
-              setOthers(false)
-              setBackEnd(true)
-            }}
-            className={` ${
-              backEnd
-                ? 'bg-[#E5BA73] text-white py-2 px-8 rounded-md'
-                : 'hover:bg-[#f1f5f9] py-2 px-8 rounded-md  '
-            }`}
-          >
-            Backend & GenAI
-          </button>
-          <button
-            onClick={() => {
-              setBackEnd(false)
-              setFrontEnd(false)
-              setOthers(true)
-            }}
-            className={` ${
-              others
-                ? 'bg-[#E5BA73] text-white py-2 px-8 rounded-md'
-                : 'hover:bg-[#f1f5f9] py-2 px-8 rounded-md  '
-            }`}
-          >
-            Languages & Tools
-          </button>
+      {/* Desktop view */}
+      <div className='md:flex hidden flex-col w-4/5 m-auto justify-center items-center'>
+        <h1 className='text-4xl'>Tech Stacks</h1>
+        <div className='flex justify-center shadow-lg rounded-md p-2 font-bold text-2xl bg-white m-8 gap-2'>
+          {TAB_KEYS.map((key) => (
+            <button
+              key={key}
+              onClick={() => setActiveTab(key)}
+              className={
+                activeTab === key
+                  ? 'bg-[#E5BA73] text-white py-2 px-8 rounded-md'
+                  : 'hover:bg-[#f1f5f9] py-2 px-8 rounded-md'
+              }
+            >
+              {STACK_GROUPS[key].label}
+            </button>
+          ))}
         </div>
-        {frontEnd === true && (
-          <div className='flex   w-4/5 m-auto items-center  flex-wrap  '>
-            {/* Front-End */}
-
-            <div>
-              <div className='rounded-full m-6 bg-orange-50 p-6 '>
-                <FaHtml5 className='text-8xl text-orange-500 ' />
+        <div className='flex w-4/5 m-auto items-center justify-center flex-wrap'>
+          {currentGroup.items.map(({ name, bg, color, Icon }) => (
+            <div key={name} className='flex flex-col items-center m-4'>
+              <div className={`rounded-full p-6 ${bg}`}>
+                <Icon className={`text-7xl ${color}`} />
               </div>
-              <p className='font-semibold text-xl text-center'>HTML 5</p>
+              <p className='font-semibold text-lg text-center mt-2'>{name}</p>
             </div>
-            <div>
-              <div className='rounded-full m-6 bg-blue-50 p-6 '>
-                <FaCss3Alt className='text-8xl text-blue-500 bg-blue-50 ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>CSS 3</p>
-            </div>
-            <div>
-              <div className='rounded-full m-6 bg-yellow-50 p-6 '>
-                <SiJavascript className='text-8xl text-yellow-300 bg-yellow-50 ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>Javascript</p>
-            </div>
-            <div>
-              <div className='rounded-full m-6 bg-gray-200 p-6 '>
-                <SiNextdotjs className='text-8xl text-black ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>Next</p>
-            </div>
-            <div>
-              <div className='rounded-full m-6 bg-blue-100 p-6 '>
-                <FaReact className='text-8xl text-blue-400 ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>ReactJs</p>
-            </div>
-            {/* <div>
-              <div className='rounded-full m-6  bg-green-50 p-6 '>
-                <FaVuejs className='text-8xl text-green-500 bg-green-50 ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>VueJs</p>
-            </div> */}
-            {/* <div>
-              <div className='rounded-full m-6 bg-red-50 p-6 '>
-                <FaAngular className='text-8xl text-red-500 bg-red-50' />
-              </div>
-              <p className='font-semibold text-xl text-center'>AngularJs</p>
-            </div> */}
-            <div>
-              <div className='rounded-full m-6 bg-blue-50 p-6 '>
-                <SiTailwindcss className='text-8xl text-blue-400 bg-blue-50 ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>Tailwind CSS</p>
-            </div>
-            <div>
-              <div className='rounded-full m-6 bg-gray-50 p-6 '>
-                <SiMui className='text-8xl text-blue-400 bg-blue-50 ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>MUI</p>
-            </div>
-            {/* <div>
-              <div className='rounded-full m-6 bg-purple-50 p-6 '>
-                <SiBootstrap className='text-8xl text-purple-400' />
-              </div>
-              <p className='font-semibold text-xl text-center'>BootStrap</p>
-            </div> */}
-          </div>
-        )}
-
-        {/* Back End */}
-        {backEnd === true && (
-          <div className='flex  w-4/5 m-auto items-center flex-wrap justify-center'>
-            <div>
-              <div className='rounded-full m-6 bg-green-50 p-6 '>
-                <FaBolt className='text-8xl text-green-500 ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>FastAPI</p>
-            </div>
-            <div>
-              <div className='rounded-full m-6 bg-green-50 p-6 '>
-                <FaNodeJs className='text-8xl text-green-400 ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>Node.js</p>
-            </div>
-            <div>
-              <div className='rounded-full m-6 bg-green-50 p-6 '>
-                <SiMongodb className='text-8xl text-green-600 ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>MongoDB</p>
-            </div>
-            <div>
-              <div className='rounded-full m-6 bg-red-50 p-6 '>
-                <SiRedis className='text-8xl text-red-600 ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>Redis</p>
-            </div>
-            <div>
-              <div className='rounded-full m-6 bg-blue-50 p-6 '>
-                <FaDocker className='text-8xl text-blue-600 ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>Docker</p>
-            </div>
-            <div>
-              <div className='rounded-full m-6 bg-gray-100 p-6 '>
-                <FaRobot className='text-8xl text-red-500 ' />
-              </div>
-              <p className='font-semibold text-xl text-center'>n8n / AI</p>
-            </div>
-          </div>
-        )}
-
-        {/* Others */}
-
-        {others === true && (
-          <div className='flex  w-4/5 m-auto items-center flex-wrap'>
-            <div>
-              <div className='rounded-full m-6 bg-blue-50 p-6 '>
-                <img
-                  src={require('../assets/c.png')}
-                  className='h-24'
-                  alt='Java'
-                />
-              </div>
-              <p className='font-semibold text-xl text-center'>C</p>
-            </div>
-            <div>
-              <div className='rounded-full m-6 bg-purple-50 p-6 '>
-                <img
-                  src={require('../assets/c++.png')}
-                  className='h-24'
-                  alt='Java'
-                />
-              </div>
-              <p className='font-semibold text-xl text-center'>C++</p>
-            </div>
-
-            <div>
-              <div className='rounded-full m-6 bg-blue-50 p-6 '>
-                <FaPython className='text-8xl text-blue-500' />
-              </div>
-              <p className='font-semibold text-xl text-center'>Python</p>
-            </div>
-
-            <div>
-              <div className='rounded-full m-6 bg-red-50 p-6 '>
-                <FaJava className='text-8xl text-red-500' />
-              </div>
-              <p className='font-semibold text-xl text-center'>Java</p>
-            </div>
-
-            <div>
-              <div className='rounded-full m-6 bg-orange-50 p-6 '>
-                <img
-                  src={require('../assets/Git.png')}
-                  className='h-24'
-                  alt='Git'
-                />
-              </div>
-
-              <p className='font-semibold text-xl text-center'>Git</p>
-            </div>
-
-            <div>
-              <div className='rounded-full m-6 bg-[#f9fafb] p-6 '>
-                <img
-                  src={require('../assets/github.png')}
-                  className='h-24'
-                  alt='Java'
-                />
-              </div>
-              <p className='font-semibold text-xl text-center'>Git Hub</p>
-            </div>
-
-            <div>
-              <div className='rounded-full m-6 bg-green-50 p-6 '>
-                <img
-                  src={require('../assets/netlify.webp')}
-                  className='h-24'
-                  alt='Java'
-                />
-              </div>
-              <p className='font-semibold text-xl text-center'>Netlify</p>
-            </div>
-            <div>
-              <div className='rounded-full m-6 bg-yellow-50 p-6 '>
-              <SiFirebase className='text-8xl text-yellow-500 '/>
-              </div>
-              <p className='font-semibold text-xl text-center'>Firebase</p>
-            </div>
-          </div>
-
-
-        )}
+          ))}
+        </div>
       </div>
+
       {/* Mobile view */}
-      <div className='md:hidden flex flex-col  w-full mx-auto my-8 justify-center items-center px-auto'>
-        <h1 className='text-3xl  '>Tech Stacks</h1>
-        <div className='flex justify-between shadow-lg rounded-md p-2  font-bold text-xl w-[90%] bg-white m-4'>
-          <button
-            onClick={() => {
-              setBackEnd(false)
-              setOthers(false)
-              setFrontEnd(true)
-            }}
-            className={` ${
-              frontEnd
-                ? 'bg-[#E5BA73] text-white py-1 text-2xl px-2 rounded-md'
-                : 'hover:bg-[#f1f5f9] py-1 px-2 rounded-md  '
-            }`}
-          >
-            Web
-          </button>
-          <button
-            onClick={() => {
-              setFrontEnd(false)
-              setOthers(false)
-              setBackEnd(true)
-            }}
-            className={` ${
-              backEnd
-                ? 'bg-[#E5BA73] text-white py-1 text-2xl px-2 rounded-md'
-                : 'hover:bg-[#f1f5f9] py-1 px-2 rounded-md  '
-            }`}
-          >
-            Backend
-          </button>
-          <button
-            onClick={() => {
-              setBackEnd(false)
-              setFrontEnd(false)
-              setOthers(true)
-            }}
-            className={` ${
-              others
-                ? 'bg-[#E5BA73] text-white py-1 px-2 text-2xl rounded-md'
-                : 'hover:bg-[#f1f5f9] py-1 px-2 rounded-md  '
-            }`}
-          >
-            Tools
-          </button>
+      <div className='md:hidden flex flex-col w-full mx-auto my-8 justify-center items-center'>
+        <h1 className='text-3xl'>Tech Stacks</h1>
+        <div className='flex justify-between shadow-lg rounded-md p-2 font-bold text-base w-[92%] bg-white m-4 gap-1'>
+          {TAB_KEYS.map((key) => (
+            <button
+              key={key}
+              onClick={() => setActiveTab(key)}
+              className={
+                activeTab === key
+                  ? 'bg-[#E5BA73] text-white py-2 px-3 rounded-md flex-1'
+                  : 'hover:bg-[#f1f5f9] py-2 px-3 rounded-md flex-1'
+              }
+            >
+              {STACK_GROUPS[key].mobileLabel}
+            </button>
+          ))}
         </div>
-        {frontEnd === true && (
-          <div className='flex flex-row w-4/5 mx-auto space-x-4 items-center justify-center flex-wrap  '>
-            {/* Front-End */}
-
-            <div>
-              <div className='rounded-full m-4  bg-orange-50 p-2 '>
-                <FaHtml5 className='text-6xl mx-auto text-orange-500 ' />
+        <div className='flex w-[92%] m-auto justify-center items-center flex-wrap'>
+          {currentGroup.items.map(({ name, bg, color, Icon }) => (
+            <div key={name} className='flex flex-col items-center m-3'>
+              <div className={`rounded-full p-4 ${bg}`}>
+                <Icon className={`text-5xl ${color}`} />
               </div>
-              <p className='font-semibold text-lg text-center'>HTML 5</p>
+              <p className='font-semibold text-sm text-center mt-1'>{name}</p>
             </div>
-            <div>
-              <div className='rounded-full m-4 bg-blue-50 p-2 '>
-                <FaCss3Alt className='text-6xl mx-auto text-blue-500 bg-blue-50 ' />
-              </div>
-              <p className='font-semibold text-lg text-center'>CSS 3</p>
-            </div>
-            <div>
-              <div className='rounded-full m-4 bg-yellow-50 p-2 '>
-                <SiJavascript className='text-6xl mx-auto text-yellow-300 bg-yellow-50 ' />
-              </div>
-              <p className='font-semibold text-lg text-center'>Javascript</p>
-            </div>
-            <div>
-              <div className='rounded-full m-2 bg-gray-200 p-2 '>
-                <SiNextdotjs className='text-6xl mx-auto text-black ' />
-              </div>
-              <p className='font-semibold text-lg text-center'>Next</p>
-            </div>
-            <div>
-              <div className='rounded-full m-2 bg-blue-100 p-2 '>
-                <FaReact className='text-6xl mx-auto text-blue-400 ' />
-              </div>
-              <p className='font-semibold text-lg text-center'>ReactJs</p>
-            </div>
-            {/* <div>
-              <div className='rounded-full m-2  bg-green-50 p-2 '>
-                <FaVuejs className='text-6xl mx-auto text-green-500 bg-green-50 ' />
-              </div>
-              <p className='font-semibold text-lg text-center'>VueJs</p>
-            </div> */}
-            {/* <div>
-              <div className='rounded-full m-2 bg-red-50 p-2 '>
-                <FaAngular className='text-6xl mx-auto text-red-500 bg-red-50' />
-              </div>
-              <p className='font-semibold text-lg text-center'>AngularJs</p>
-            </div> */}
-            <div>
-              <div className='rounded-full m-2 bg-blue-50 p-2 '>
-                <SiTailwindcss className='text-6xl mx-auto text-blue-400 bg-blue-50 ' />
-              </div>
-              <p className='font-semibold text-lg text-center'>Tailwind CSS</p>
-            </div>
-            <div>
-              <div className='rounded-full m-2 bg-gray-50 p-2 '>
-                <SiMui className='text-6xl mx-auto text-blue-400 bg-blue-50 ' />
-              </div>
-              <p className='font-semibold text-lg text-center'>MUI</p>
-            </div>
-            <div>
-              <div className='rounded-full m-2 bg-purple-50 p-2 '>
-                <SiBootstrap className='text-6xl mx-auto  text-purple-400' />
-              </div>
-              <p className='font-semibold text-lg text-center'>BootStrap</p>
-            </div>
-          </div>
-        )}
-
-        {/* Back End */}
-        {backEnd === true && (
-          <div className='flex space-x-4 w-4/5 m-auto justify-center items-center flex-wrap'>
-             <div>
-              <div className='rounded-full m-4 bg-green-50 p-2 '>
-                <FaBolt className='text-6xl m-auto text-green-500 ' />
-              </div>
-              <p className='font-semibold text-lg text-center'>FastAPI</p>
-            </div>
-            <div>
-              <div className='rounded-full m-4 bg-green-50 p-2 '>
-                {/* <img src={require('../assets/node.png')} className='h-24 w-24' alt="Java" /> */}
-                <FaNodeJs className='text-6xl m-auto text-green-400 ' />
-              </div>
-              <p className='font-semibold text-lg text-center'>Node.js</p>
-            </div>
-            <div>
-              <div className='rounded-full m-4 bg-green-50 p-2 '>
-                <SiMongodb className='text-6xl m-auto text-green-600 ' />
-              </div>
-              <p className='font-semibold text-lg text-center'>MongoDB</p>
-            </div>
-             <div>
-              <div className='rounded-full m-4 bg-red-50 p-2 '>
-                <SiRedis className='text-6xl m-auto text-red-600 ' />
-              </div>
-              <p className='font-semibold text-lg text-center'>Redis</p>
-            </div>
-          </div>
-        )}
-
-        {/* Others */}
-
-        {others === true && (
-          <div className='flex space-x-2 w-4/5 m-auto justify-center items-center flex-wrap'>
-            <div>
-              <div className='rounded-full m-4 bg-blue-50 p-2 '>
-                <img
-                  src={require('../assets/c.png')}
-                  className='h-[3.75rem] m-auto'
-                  alt='C'
-                />
-              </div>
-              <p className='font-semibold text-lg text-center'>C</p>
-            </div>
-            <div>
-              <div className='rounded-full m-4 bg-purple-50 p-2 '>
-                <img
-                  src={require('../assets/c++.png')}
-                  className='h-[3.75rem] m-auto'
-                  alt='C++'
-                />
-              </div>
-              <p className='font-semibold text-lg text-center'>C++</p>
-            </div>
-
-            <div>
-              <div className='rounded-full  m-4 bg-red-50 p-2 '>
-                <img
-                  src={require('../assets/Java.png')}
-                  className='h-[3.75rem] m-auto'
-                  alt='Java'
-                />
-              </div>
-              <p className='font-semibold text-lg text-center'>Java</p>
-            </div>
-
-            <div>
-              <div className='rounded-full m-4 bg-orange-50 p-2 '>
-                <img
-                  src={require('../assets/Git.png')}
-                  className='h-[3.75rem] m-auto'
-                  alt='Git'
-                />
-              </div>
-
-              <p className='font-semibold text-lg text-center'>Git</p>
-            </div>
-
-            <div>
-              <div className='rounded-full m-4 bg-[#f9fafb] p-2 '>
-                <img
-                  src={require('../assets/github.png')}
-                  className='h-[3.75rem] m-auto'
-                  alt='Github'
-                />
-              </div>
-              <p className='font-semibold text-lg text-center'>Git Hub</p>
-            </div>
-
-            <div>
-              <div className='rounded-full m-4 bg-green-50 p-2 '>
-                <img
-                  src={require('../assets/netlify.webp')}
-                  className='h-[3.75rem] m-auto'
-                  alt='Netlify'
-                />
-              </div>
-              <p className='font-semibold text-lg text-center'>Netlify</p>
-            </div>
-            <div>
-              <div className='rounded-full m-4 bg-yellow-50 p-2 '>
-                <SiFirebase className='text-6xl m-auto text-yellow-500 ' />
-              </div>
-              <p className='font-semibold text-lg text-center'>Firebase</p>
-            </div>
-          </div>
-        )}
+          ))}
+        </div>
       </div>
     </>
   )
 }
+
 export default TechStacks
