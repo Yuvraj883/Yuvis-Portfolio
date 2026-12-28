@@ -1,4 +1,4 @@
-const RESUME_URL = 'https://drive.google.com/file/d/1xvNq4f3CeqXgyfoXZ_KscJDjOH_O6_7i/view';
+const RESUME_URL = 'https://drive.google.com/file/d/189ubp3Og4N3O8Tm8VyaPHcW2UAjZp4v_/view';
 
 const SUMMARY_ROWS = [
   { label: 'Current role', value: 'Data Analytics Associate at ZS (Applied AI & Backend)' },
