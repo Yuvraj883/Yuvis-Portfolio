@@ -36,7 +36,7 @@ const projects = [
   },
   {
     id: 6,
-    coverImg: '/images/whiteBoard.jpeg',
+    coverImg: '/images/WhiteBoard.jpeg',
     title: 'White Board',
     description: 'It is a white board made using Canvas API, can be used for teaching students by drawing shapes and figures.',
     techstack: 'HTML, CSS, JS, Canvas API',
