@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-scroll';
 import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai';
 
-const RESUME_URL = 'https://drive.google.com/file/d/1xvNq4f3CeqXgyfoXZ_KscJDjOH_O6_7i/view';
+const RESUME_URL = 'https://drive.google.com/file/d/189ubp3Og4N3O8Tm8VyaPHcW2UAjZp4v_/view';
 
 const NAV_ITEMS = [
   { to: 'projects', label: 'Work' },
