@@ -1,58 +1,61 @@
+const RESUME_URL = 'https://drive.google.com/file/d/1xvNq4f3CeqXgyfoXZ_KscJDjOH_O6_7i/view';
+
+const SUMMARY_ROWS = [
+  { label: 'Current role', value: 'Data Analytics Associate at ZS (Applied AI & Backend)' },
+  { label: 'Location', value: 'New Delhi / Gurugram, India' },
+  { label: 'Education', value: 'BTech IT, MSIT (GGSIPU), 2022–2025, 8.1 / 10 CGPA' },
+  { label: 'Prior degree', value: 'Diploma in Computer Engineering, DSEU, 85.7% (Rank 3)' },
+  { label: 'Recognition', value: '2nd Place MAIT Front End Challenge; 2nd Place IIC MSIT Ideathon' },
+];
+
 function About() {
-    return (
-        <>
-            <div className="md:flex hidden flex-col align-middle w-3/5 h-auto m-auto p-12 shadow-lg bg-white my-16">
-                <div className="flex">
-                    <div className="flex-1 p-4 py-16 ">
-                        <img src={require('../assets/web-development.webp')} alt="about-img"
-                            className="shadow-md"
-                        />
-
-                    </div>
-                    <div className="flex-1 p-4">
-                        <h3 className="text-blue-500 font-semibold">About Me</h3>
-                        <h1 className="font-extrabold text-lg">Applied AI Engineer based in New Delhi, India</h1>
-                        <p>
-                            I am an Applied AI Engineer with 2 years of full-time experience building production LLM
-                            applications, agentic workflows, and evaluation systems. I hold a Bachelor of Technology in
-                            Information Technology from Maharaja Surajmal Institute of Technology (GGSIPU), New Delhi
-                            (Lateral Entry, 2022–2025). <br />
-                            I specialize in Python, FastAPI, Polars, RAG, LangGraph, MCP, OpenAI, Pydantic, and Neo4j —
-                            combining applied AI depth with backend engineering, performance optimization, and
-                            human-in-the-loop delivery.
-                        </p>
-                    </div>
-                </div>
-                <a href="https://drive.google.com/file/d/1xvNq4f3CeqXgyfoXZ_KscJDjOH_O6_7i/view" target="_blank" rel="noopener noreferrer" className="w-4/5"><button className="bg-black text-white font-bold text-lg m-auto p-6 w-3/5 rounded-md">View Resume</button></a>
-
+  return (
+    <section className="bg-white py-20 lg:py-24">
+      <div className="max-w-6xl mx-auto px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-7">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#111827]">
+              About
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-[#374151] max-w-2xl">
+              I am an Applied AI Engineer with 2 years of full-time experience building production LLM applications, agentic workflows, and evaluation frameworks. My work focuses on translating research ideas into measurable experiments, integrating language models with structured data, and shipping reliable AI-enabled services on cloud infrastructure.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-[#374151] max-w-2xl">
+              Alongside systems engineering, I enjoy enabling teams around me — I organized and led a company AI hackathon, mentored colleagues on local LLM setup and implementation, and delivered internal workshops comparing RAG versus fine-tuning and practical model-selection trade-offs.
+            </p>
+            <div className="mt-8">
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center bg-[#111827] text-white text-sm font-medium px-5 py-3 rounded-md hover:bg-[#065F46] transition-colors"
+              >
+                Open full resume
+              </a>
             </div>
+          </div>
 
-            {/* mobile view */}
-            <div className='md:hidden bg-white rounded-md shadow-md w-4/5 m-auto p-4'>
-                <div className="flex flex-col">
-                    <div className="flex-1 px-4 py-8">
-                        <img src={require('../assets/web-development.webp')} alt="about-img"
-                            className="shadow-md"
-                        />
-
-                    </div>
-                    <div className="flex-1 p-4">
-                        <h3 className="text-blue-500 font-semibold">About Me</h3>
-                        <h1 className="font-extrabold text-lg ">Applied AI Engineer based in New Delhi, India</h1>
-                        <p className='p-2'>
-                            Applied AI Engineer with 2 years of full-time experience building production LLM
-                            applications, agentic workflows, and evaluation systems. B.Tech IT, MSIT (GGSIPU),
-                            2022–2025. Working with Python, FastAPI, Polars, RAG, LangGraph, MCP, OpenAI, Pydantic,
-                            and Neo4j.
-                        </p>
-
-                        <a href="https://drive.google.com/file/d/1xvNq4f3CeqXgyfoXZ_KscJDjOH_O6_7i/view" target="_blank" rel="noopener noreferrer" className="flex justify-center items-center mt-4"><button className="bg-black text-white font-bold text-lg m-auto px-6 rounded-md py-2 w-4/5">View Resume</button></a>
-
-                    </div>
+          <div className="lg:col-span-5">
+            <dl className="border-t border-gray-200">
+              {SUMMARY_ROWS.map((row) => (
+                <div
+                  key={row.label}
+                  className="py-4 border-b border-gray-200 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-1 sm:gap-4"
+                >
+                  <dt className="text-sm font-medium text-[#4B5563]">
+                    {row.label}
+                  </dt>
+                  <dd className="text-sm font-medium text-[#111827]">
+                    {row.value}
+                  </dd>
                 </div>
-
-            </div>
-        </>
-    )
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
+
 export default About;
