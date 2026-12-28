@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   FaAws,
   FaBolt,
@@ -20,130 +19,117 @@ import {
   FaSitemap,
   FaSlidersH,
   FaTable,
-} from 'react-icons/fa'
+} from 'react-icons/fa';
 import {
   SiJavascript,
   SiMongodb,
   SiNextdotjs,
   SiRedis,
   SiTailwindcss,
-} from 'react-icons/si'
+} from 'react-icons/si';
 
-const STACK_GROUPS = {
-  ai: {
-    label: 'AI & Data Science',
-    mobileLabel: 'AI & Data',
+const CAPABILITY_COLUMNS = [
+  {
+    title: 'AI and data science',
+    summary: 'Production LLM workflows, systematic evaluation, and data processing.',
+    accent: true,
     items: [
-      { name: 'Python', bg: 'bg-blue-50', color: 'text-blue-500', Icon: FaPython },
-      { name: 'LLMs & Agents', bg: 'bg-purple-50', color: 'text-purple-600', Icon: FaBrain },
-      { name: 'RAG & MCP', bg: 'bg-indigo-50', color: 'text-indigo-600', Icon: FaSearch },
-      { name: 'LLM Evaluation', bg: 'bg-emerald-50', color: 'text-emerald-600', Icon: FaCheckCircle },
-      { name: 'OpenAI / LangGraph', bg: 'bg-slate-100', color: 'text-slate-700', Icon: FaProjectDiagram },
-      { name: 'Polars & Pandas', bg: 'bg-amber-50', color: 'text-amber-600', Icon: FaChartBar },
-      { name: 'Pydantic & Neo4j', bg: 'bg-rose-50', color: 'text-rose-500', Icon: FaSitemap },
-      { name: 'Fine-Tuning', bg: 'bg-cyan-50', color: 'text-cyan-600', Icon: FaSlidersH },
-      { name: 'Whisper (STT)', bg: 'bg-teal-50', color: 'text-teal-600', Icon: FaMicrophone },
+      { name: 'Python', Icon: FaPython },
+      { name: 'LLMs & agents', Icon: FaBrain },
+      { name: 'RAG & MCP tooling', Icon: FaSearch },
+      { name: 'LLM evaluation & QA', Icon: FaCheckCircle },
+      { name: 'OpenAI, LangGraph & LangChain', Icon: FaProjectDiagram },
+      { name: 'Polars & Pandas', Icon: FaChartBar },
+      { name: 'Pydantic & Neo4j', Icon: FaSitemap },
+      { name: 'Model fine-tuning (Llama)', Icon: FaSlidersH },
+      { name: 'Whisper (speech-to-text)', Icon: FaMicrophone },
     ],
   },
-  backend: {
-    label: 'Backend & Infra',
-    mobileLabel: 'Backend',
+  {
+    title: 'Backend and infrastructure',
+    summary: 'Low-latency APIs, resilient queues, caching, and cloud deployment.',
+    accent: false,
     items: [
-      { name: 'FastAPI', bg: 'bg-emerald-50', color: 'text-emerald-500', Icon: FaBolt },
-      { name: 'Node.js', bg: 'bg-green-50', color: 'text-green-500', Icon: FaNodeJs },
-      { name: 'PostgreSQL', bg: 'bg-sky-50', color: 'text-sky-700', Icon: FaDatabase },
-      { name: 'Redis', bg: 'bg-red-50', color: 'text-red-600', Icon: SiRedis },
-      { name: 'MongoDB', bg: 'bg-green-50', color: 'text-green-600', Icon: SiMongodb },
-      { name: 'Docker', bg: 'bg-blue-50', color: 'text-blue-600', Icon: FaDocker },
-      { name: 'AWS SageMaker', bg: 'bg-orange-50', color: 'text-orange-500', Icon: FaAws },
-      { name: 'CI/CD & Helm', bg: 'bg-slate-100', color: 'text-slate-700', Icon: FaCogs },
+      { name: 'FastAPI', Icon: FaBolt },
+      { name: 'Node.js & Express', Icon: FaNodeJs },
+      { name: 'PostgreSQL', Icon: FaDatabase },
+      { name: 'Redis', Icon: SiRedis },
+      { name: 'MongoDB', Icon: SiMongodb },
+      { name: 'Docker', Icon: FaDocker },
+      { name: 'AWS SageMaker', Icon: FaAws },
+      { name: 'CI/CD, Helm & GitHub Actions', Icon: FaCogs },
     ],
   },
-  web: {
-    label: 'Web & Languages',
-    mobileLabel: 'Web & Tools',
+  {
+    title: 'Web and languages',
+    summary: 'Modern full-stack interfaces and core engineering languages.',
+    accent: false,
     items: [
-      { name: 'JS / TypeScript', bg: 'bg-yellow-50', color: 'text-yellow-500', Icon: SiJavascript },
-      { name: 'React.js', bg: 'bg-blue-100', color: 'text-blue-500', Icon: FaReact },
-      { name: 'Next.js', bg: 'bg-gray-200', color: 'text-black', Icon: SiNextdotjs },
-      { name: 'Tailwind CSS', bg: 'bg-blue-50', color: 'text-blue-400', Icon: SiTailwindcss },
-      { name: 'Java', bg: 'bg-red-50', color: 'text-red-500', Icon: FaJava },
-      { name: 'SQL', bg: 'bg-indigo-50', color: 'text-indigo-500', Icon: FaTable },
-      { name: 'Git', bg: 'bg-orange-50', color: 'text-orange-600', Icon: FaGitAlt },
-      { name: 'GitHub', bg: 'bg-gray-100', color: 'text-gray-800', Icon: FaGithub },
+      { name: 'JavaScript / TypeScript', Icon: SiJavascript },
+      { name: 'React.js', Icon: FaReact },
+      { name: 'Next.js', Icon: SiNextdotjs },
+      { name: 'Tailwind CSS', Icon: SiTailwindcss },
+      { name: 'Java', Icon: FaJava },
+      { name: 'SQL', Icon: FaTable },
+      { name: 'Git', Icon: FaGitAlt },
+      { name: 'GitHub', Icon: FaGithub },
     ],
   },
-}
-
-const TAB_KEYS = ['ai', 'backend', 'web']
+];
 
 function TechStacks() {
-  const [activeTab, setActiveTab] = useState('ai')
-  const currentGroup = STACK_GROUPS[activeTab]
-
   return (
-    <>
-      {/* Desktop view */}
-      <div className='md:flex hidden flex-col w-4/5 m-auto justify-center items-center'>
-        <h1 className='text-4xl'>Tech Stacks</h1>
-        <div className='flex justify-center shadow-lg rounded-md p-2 font-bold text-2xl bg-white m-8 gap-2'>
-          {TAB_KEYS.map((key) => (
-            <button
-              key={key}
-              onClick={() => setActiveTab(key)}
-              className={
-                activeTab === key
-                  ? 'bg-[#E5BA73] text-white py-2 px-8 rounded-md'
-                  : 'hover:bg-[#f1f5f9] py-2 px-8 rounded-md'
-              }
-            >
-              {STACK_GROUPS[key].label}
-            </button>
-          ))}
+    <section className="bg-[#F4F6F8] border-b border-gray-200 py-20 lg:py-24">
+      <div className="max-w-6xl mx-auto px-6 lg:px-10">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#111827]">
+            Technical capabilities
+          </h2>
+          <p className="mt-3 text-base text-[#4B5563]">
+            Core tools and domains used across applied AI systems, backend services, and full-stack product delivery.
+          </p>
         </div>
-        <div className='flex w-4/5 m-auto items-center justify-center flex-wrap'>
-          {currentGroup.items.map(({ name, bg, color, Icon }) => (
-            <div key={name} className='flex flex-col items-center m-4'>
-              <div className={`rounded-full p-6 ${bg}`}>
-                <Icon className={`text-7xl ${color}`} />
-              </div>
-              <p className='font-semibold text-lg text-center mt-2'>{name}</p>
-            </div>
-          ))}
-        </div>
-      </div>
 
-      {/* Mobile view */}
-      <div className='md:hidden flex flex-col w-full mx-auto my-8 justify-center items-center'>
-        <h1 className='text-3xl'>Tech Stacks</h1>
-        <div className='flex justify-between shadow-lg rounded-md p-2 font-bold text-base w-[92%] bg-white m-4 gap-1'>
-          {TAB_KEYS.map((key) => (
-            <button
-              key={key}
-              onClick={() => setActiveTab(key)}
-              className={
-                activeTab === key
-                  ? 'bg-[#E5BA73] text-white py-2 px-3 rounded-md flex-1'
-                  : 'hover:bg-[#f1f5f9] py-2 px-3 rounded-md flex-1'
-              }
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8">
+          {CAPABILITY_COLUMNS.map((col) => (
+            <div
+              key={col.title}
+              className={`pt-6 border-t-2 ${
+                col.accent ? 'border-[#065F46]' : 'border-gray-300'
+              }`}
             >
-              {STACK_GROUPS[key].mobileLabel}
-            </button>
-          ))}
-        </div>
-        <div className='flex w-[92%] m-auto justify-center items-center flex-wrap'>
-          {currentGroup.items.map(({ name, bg, color, Icon }) => (
-            <div key={name} className='flex flex-col items-center m-3'>
-              <div className={`rounded-full p-4 ${bg}`}>
-                <Icon className={`text-5xl ${color}`} />
-              </div>
-              <p className='font-semibold text-sm text-center mt-1'>{name}</p>
+              <h3 className="text-lg font-semibold text-[#111827]">
+                {col.title}
+              </h3>
+              <p className="mt-1.5 text-sm text-[#4B5563] leading-relaxed">
+                {col.summary}
+              </p>
+
+              <ul className="mt-6 space-y-3">
+                {col.items.map(({ name, Icon }) => (
+                  <li
+                    key={name}
+                    className="flex items-center gap-3 text-sm font-medium text-[#1F2937]"
+                  >
+                    <span
+                      className={`w-8 h-8 rounded-md flex items-center justify-center border shrink-0 ${
+                        col.accent
+                          ? 'bg-[#ECFDF5] border-emerald-200 text-[#065F46]'
+                          : 'bg-white border-gray-200 text-[#374151]'
+                      }`}
+                    >
+                      <Icon size={15} />
+                    </span>
+                    <span>{name}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
       </div>
-    </>
-  )
+    </section>
+  );
 }
 
-export default TechStacks
+export default TechStacks;
